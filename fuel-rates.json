@@ -1,31 +1,31 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-23T22:30:22.707Z",
+  "generatedAt": "2026-11-30T23:58:14.709Z",
   "nextUpdate": "Checked Mondays",
   "inputs": {
-    "nrcanDieselCAD": 2.36,
+    "nrcanDieselCAD": 2.22,
     "nrcanLagApplied": false,
-    "eiaOnHighwayUSD": 5.94,
-    "dieselAsOf": "2026-11-16",
+    "eiaOnHighwayUSD": 5.7,
+    "dieselAsOf": "2026-11-23",
     "dieselLagApplied": true,
-    "eiaJetGulfUSD": 4.03,
-    "jetAsOf": "2026-11-13",
+    "eiaJetGulfUSD": 3.71,
+    "jetAsOf": "2026-11-20",
     "jetLagApplied": true
   },
   "backupCheck": {
-    "date": "2026-11-23",
+    "date": "2026-11-30",
     "compared": 5,
     "mismatches": [],
     "withinTolerance": [
       {
         "row": "FedEx Express|Intl.",
-        "api": 38.5,
-        "derived": 38.75
+        "api": 36.5,
+        "derived": 36.75
       },
       {
         "row": "FedEx Ground and pickup services|Intl.",
-        "api": 22.5,
-        "derived": 22
+        "api": 21.75,
+        "derived": 21.25
       }
     ],
     "skipped": [
@@ -35,12 +35,6 @@
     ]
   },
   "inputsHistory": [
-    {
-      "date": "2026-09-07",
-      "nrcanDieselCAD": 2.51,
-      "eiaOnHighwayUSD": 5.599,
-      "eiaJetGulfUSDLatest": 3.715
-    },
     {
       "date": "2026-09-14",
       "nrcanDieselCAD": 2.549,
@@ -106,6 +100,12 @@
       "nrcanDieselCAD": 2.362,
       "eiaOnHighwayUSD": 5.937,
       "eiaJetGulfUSDLatest": 4.028
+    },
+    {
+      "date": "2026-11-30",
+      "nrcanDieselCAD": 2.219,
+      "eiaOnHighwayUSD": 5.695,
+      "eiaJetGulfUSDLatest": 3.708
     }
   ],
   "carriers": [
@@ -114,27 +114,27 @@
       "url": "https://www.ups.com/ca/en/support/shipping-support/shipping-costs-rates/fuel-surcharges",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Standard Service within Canada",
-          "current": 53,
-          "previous": 55
+          "current": 51.5,
+          "previous": 53
         },
         {
           "service": "Standard Service to the U.S.",
-          "current": 22.5,
-          "previous": 23
+          "current": 21.75,
+          "previous": 22.5
         },
         {
           "service": "International Express, Expedited & 3 Day Select",
-          "current": 39.5,
-          "previous": 39.75
+          "current": 37.5,
+          "previous": 39.5
         },
         {
           "service": "Domestic Express and Expedited",
-          "current": 36.25,
-          "previous": 36.5
+          "current": 34.75,
+          "previous": 36.25
         }
       ],
       "staleWeeks": 0,
@@ -145,17 +145,17 @@
       "url": "https://www.fedex.com/en-ca/shipping/fuel-surcharges.html",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Intra-CAN",
-          "current": 49.5,
-          "previous": 51.5
+          "current": 47.5,
+          "previous": 49.5
         },
         {
           "service": "Intl.",
-          "current": 38.5,
-          "previous": 39
+          "current": 36.5,
+          "previous": 38.5
         }
       ],
       "staleWeeks": 0,
@@ -166,17 +166,17 @@
       "url": "https://www.fedex.com/en-ca/shipping/fuel-surcharges.html",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Intra-CAN and pickup services",
-          "current": 49.5,
-          "previous": 51.5
+          "current": 47.5,
+          "previous": 49.5
         },
         {
           "service": "Intl.",
-          "current": 22.5,
-          "previous": 23
+          "current": 21.75,
+          "previous": 22.5
         }
       ],
       "staleWeeks": 0,
@@ -187,7 +187,7 @@
       "url": "https://www.purolator.com/en/courier-fuel-surcharges",
       "cadence": "monthly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Courier (all services and destinations)",
@@ -203,14 +203,14 @@
       "url": "https://www.canpar.com/en/shipping/fuel_surcharge.htm",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Domestic Canada",
-          "current": 46.8,
-          "previous": 48.3,
-          "effectiveDate": "2026-11-21",
-          "effectiveTo": "2026-11-27"
+          "current": 43.8,
+          "previous": 46.8,
+          "effectiveDate": "2026-11-28",
+          "effectiveTo": "2026-12-04"
         }
       ],
       "staleWeeks": 0,
@@ -221,22 +221,22 @@
       "url": "https://www.loomisexpress.com/loomship/Services/FuelSurcharges",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Domestic Express and Ground Service",
-          "current": 46.8,
-          "previous": 48.3,
-          "effectiveDate": "2026-11-21",
-          "effectiveTo": "2026-11-27",
+          "current": 43.8,
+          "previous": 46.8,
+          "effectiveDate": "2026-11-28",
+          "effectiveTo": "2026-12-04",
           "source": "https://www.loomisexpress.com/loomship/Services/FuelSurcharges"
         },
         {
           "service": "Worldwide Service",
-          "current": 30,
+          "current": 30.25,
           "previous": 30,
-          "effectiveDate": "2026-11-21",
-          "effectiveTo": "2026-11-27",
+          "effectiveDate": "2026-11-28",
+          "effectiveTo": "2026-12-04",
           "source": "https://www.loomisexpress.com/loomship/Services/FuelSurcharges"
         }
       ],
@@ -248,31 +248,31 @@
       "url": "https://www.canadapost-postescanada.ca/cpc/en/support/kb/company-policies/rates-taxes-surcharges/fuel-surcharges-on-mail-and-parcels.page",
       "cadence": "weekly",
       "status": "ok",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "services": [
         {
           "service": "Domestic Services",
-          "current": 38.6,
-          "previous": 39.9,
-          "listRate": 45.5,
-          "effectiveDate": "2026-11-23",
-          "effectiveTo": "2026-11-29"
+          "current": 36.9,
+          "previous": 38.6,
+          "listRate": 43.5,
+          "effectiveDate": "2026-11-30",
+          "effectiveTo": "2026-12-06"
         },
         {
           "service": "USA and International Parcel Services",
-          "current": 26,
-          "previous": 26.75,
+          "current": 25,
+          "previous": 26,
           "listRate": null,
-          "effectiveDate": "2026-11-23",
-          "effectiveTo": "2026-11-29"
+          "effectiveDate": "2026-11-30",
+          "effectiveTo": "2026-12-06"
         },
         {
           "service": "USA and International Packet Services",
-          "current": 24,
-          "previous": 24.75,
+          "current": 23,
+          "previous": 24,
           "listRate": null,
-          "effectiveDate": "2026-11-23",
-          "effectiveTo": "2026-11-29"
+          "effectiveDate": "2026-11-30",
+          "effectiveTo": "2026-12-06"
         }
       ],
       "staleWeeks": 0,
