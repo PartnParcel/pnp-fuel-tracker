@@ -24,9 +24,10 @@ function parseFedEx(html,today=dateISO()){
  if(tables.length<2)throw Error('FedEx current tables missing');const out={};
  for(const ground of [false,true]){const selected=tables.filter(t=>t.text.includes('pickup services')===ground);const periods=selected.flatMap(t=>t.rows).flatMap(r=>{const period=ranges(r[2]||'');return period?[{...period,values:[percent(r[0]),percent(r[1])]}]:[];});const {current,previous}=selectPeriod(periods,today);if(!previous)throw Error('FedEx prior week missing');const name=ground?'FedEx Ground and pickup services':'FedEx Express';if(out[name])throw Error('Duplicate FedEx service table');out[name]={services:[ground?'Intra-CAN and pickup services':'Intra-CAN','Intl.'].map((service,i)=>({service,current:current.values[i],previous:previous.values[i],effectiveDate:current.start,effectiveTo:current.end,source:URLS.FedEx}))};}return out;
 }
+function purolatorCadence(today=dateISO()){return today >= '2027-01-04' ? 'weekly' : 'monthly';}
 function parsePurolator(html,today=dateISO()){
  const periods=rows(html).filter(t=>t.text.includes('Effective Dates')&&t.text.includes('Surcharge')).flatMap(t=>t.rows.flatMap(r=>{const period=ranges(r[0]||'');const match=(r[1]||'').match(/^(\d+(?:\.\d+)?)%/);return period&&match?[{...period,values:[percent(match[0])]}]:[];}));
- const {current,previous}=selectPeriod(periods,today,false);return {cadence:'monthly',services:[{service:'Courier (all services and destinations)',current:current.values[0],previous:previous?previous.values[0]:null,effectiveDate:current.start,effectiveTo:current.end,source:URLS.Purolator}]};
+ const {current,previous}=selectPeriod(periods,today,purolatorCadence(today)==='weekly');return {cadence:purolatorCadence(today),services:[{service:'Courier (all services and destinations)',current:current.values[0],previous:previous?previous.values[0]:null,effectiveDate:current.start,effectiveTo:current.end,source:URLS.Purolator}]};
 }
 function parseLoomis(html,today=dateISO()){
  const tables=rows(html).filter(t=>t.text.includes('Effective Date')&&t.text.includes('Fixed Rate Volume Discounts'));const groups={dom:[],world:[]};
@@ -51,3 +52,5 @@ function previousForPeriod(carrier,previousCarrier,service,today){
  return savedPeriod===precedingPeriod?prior.current:null;
 }
 module.exports.previousForPeriod=previousForPeriod;
+
+module.exports.purolatorCadence=purolatorCadence;

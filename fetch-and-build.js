@@ -29,7 +29,7 @@ const cheerio = require('cheerio');                 // reads HTML pages
 const { XMLParser } = require('fast-xml-parser');   // reads RSS feeds
 const { computeRates } = require('./fuel-engine.js');
 const { UPS_URL, UPS_ROW_KEYS, dateISO, parseUPS, parseCanadaPost, applyPublished, staleWeeks, upsFuelPercents, upsRatesFromQuotes } = require('./carrier-sources.js');
-const {URLS,parseUPSPage,parseFedEx,parsePurolator,parseLoomis}=require('./published-pages');
+const {URLS,parseUPSPage,parseFedEx,parsePurolator,parseLoomis,purolatorCadence}=require('./published-pages');
 const {readPage}=require('./browser-source');
 // Every source has a deadline; one hung source must not block the refresh.
 const fetch = (url, opts = {}) => globalThis.fetch(url, { ...opts, signal: opts.signal || AbortSignal.timeout(25000) });
@@ -683,7 +683,7 @@ async function main() {
   if(fedexPage.ok)for(const name of ['FedEx Express','FedEx Ground and pickup services'])
     applyPublished(carriers,prev,name,{ok:true,value:fedexPage.value[name]},URLS.FedEx,todayISO(),sourcePreviousKeys);
   if(puroPage.ok)applyPublished(carriers,prev,'Purolator',puroPage,URLS.Purolator,todayISO(),sourcePreviousKeys);
-  carriers.find(c=>c.name==='Purolator').cadence='monthly';
+  carriers.find(c=>c.name==='Purolator').cadence=purolatorCadence(todayISO());
 
   // 3e. CONSISTENCY CHECK: the backup derivation, computed with properly
   //     lagged inputs, must agree with the carrier APIs. A mismatch means a
