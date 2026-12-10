@@ -40,14 +40,14 @@ function parseCanadaPost(html, today = dateISO()) {
   const $ = cheerio.load(html), weeks = new Map();
   $('table').each((_, table) => {
     const cap = $(table).find('caption').first().text();
-    const m = cap.match(/([A-Z][a-z]{2} \d{1,2}, \d{4})\s*[-–]\s*([A-Z][a-z]{2} \d{1,2}, \d{4})/);
+    const m = cap.match(/([A-Z][a-z]{2,8} \d{1,2}, \d{4})\s*[-–]\s*([A-Z][a-z]{2,8} \d{1,2}, \d{4})/);
     if (!m) return;
     const start = new Date(m[1] + ' UTC').toISOString().slice(0,10), end = new Date(m[2] + ' UTC').toISOString().slice(0,10);
     if (monday(start) !== start || offset(start,6) !== end || weeks.has(start)) throw new Error('Canada Post invalid or duplicate week');
     weeks.set(start,table);
   });
   const weekStart = monday(today);
-  if (!weeks.has(weekStart) || !weeks.has(offset(weekStart,-7))) throw new Error(`Canada Post current/prior table missing for ${weekStart}`);
+  if (!weeks.has(weekStart)) throw new Error(`Canada Post current table missing for ${weekStart}`);
   function read(table) {
     const rows = new Map();
     $(table).find('tbody tr').each((_, tr) => {
@@ -65,15 +65,15 @@ function parseCanadaPost(html, today = dateISO()) {
     if (rows.size !== CP_LABELS.length) throw new Error('Canada Post services missing');
     return rows;
   }
-  const current = read(weeks.get(weekStart)), prior = read(weeks.get(offset(weekStart,-7)));
-  return { weekStart, services:CP_LABELS.map(service=>({service,current:current.get(service).rate,previous:prior.get(service).rate,listRate:current.get(service).listRate,effectiveDate:weekStart,effectiveTo:offset(weekStart,6)})) };
+  const current = read(weeks.get(weekStart)), prior = weeks.has(offset(weekStart,-7)) ? read(weeks.get(offset(weekStart,-7))) : null;
+  return { weekStart, services:CP_LABELS.map(service=>({service,current:current.get(service).rate,previous:prior?.get(service).rate ?? null,listRate:current.get(service).listRate,effectiveDate:weekStart,effectiveTo:offset(weekStart,6)})) };
 }
 function applyPublished(carriers, prev, name, result, url, today, sourcePreviousKeys) {
   const old = prev.carriers?.find(c=>c.name===name);
   let carrier;
   if (result.ok) {
     carrier = {name,url,cadence:'weekly',status:'ok',lastVerified:today,services:result.value.services};
-    for (const s of carrier.services) sourcePreviousKeys.add(`${name}|${s.service}`);
+    for (const s of carrier.services) if (s.previous != null) sourcePreviousKeys.add(`${name}|${s.service}`);
   } else {
     carrier = old ? structuredClone(old) : {name,url,cadence:'weekly',lastVerified:null,services:[]};
     carrier.status='stale';
